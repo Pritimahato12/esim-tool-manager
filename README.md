@@ -1,42 +1,52 @@
 # eSim Automated Tool Manager
 
-## About the Project
+## 1. About the Project
 
-This is a Python project that helps users manage development tools on a Linux system.
+The eSim Automated Tool Manager is a Python-based command-line application designed to simplify the management of software tools and Python dependencies required for the eSim environment.
 
-It can check which tools are installed, show their versions, install missing tools, and update existing tools. It can also check and install Python libraries.
+It helps users identify installed tools, check their versions, install missing tools, update existing tools, and manage Python dependencies.
 
-I built this project to make tool installation and management easier.
+The project uses a modular architecture with JSON-based configuration, logging, error handling, and automated testing.
 
-## Features
+## 2. Features
 
-- Check which tools are installed.
-- Check the version of installed tools.
-- Install missing tools.
-- Update installed tools.
-- Check required Python libraries.
-- Install missing Python libraries.
-- Save application activities in log files.
-- Run automated tests using pytest.
+- Detect installed and missing system tools.
+- Check installed software versions.
+- Install missing system tools.
+- Update installed system tools.
+- Check required Python dependencies.
+- Install missing Python packages.
+- Maintain application logs.
+- Use JSON configuration for managing tools and dependencies.
+- Handle installation errors and user cancellations.
+- Run automated tests using Pytest.
 
-## Tools Used
+## 3. Technologies Used
 
-- Python
-- Ubuntu (WSL2)
-- APT
-- pip
-- JSON
-- Pytest
-- Git and GitHub
+- Programming Language: Python
+- Operating System: Ubuntu Linux (WSL2)
+- Package Manager: APT and pip
+- Configuration: JSON
+- Testing Framework: Pytest
+- Version Control: Git and GitHub
+- Logging: Python logging module
 
-## Tools Supported
+## 4. Supported Tools
+
+The application is configured to manage the following system tools:
 
 - Python
 - Git
 - Ngspice
 - KiCad
 
-## Project Structure
+The Python dependencies configured in the application include:
+
+- NumPy
+- Requests
+- Pytest
+
+## 5. Project Structure
 
 ```text
 esim-tool-manager/
@@ -44,8 +54,11 @@ esim-tool-manager/
 ├── config/
 │   └── tools.json
 │
-├── logs/
+├── docs/
+│   └── DESIGN_DOCUMENT.md
+│
 ├── modules/
+│   ├── __init__.py
 │   ├── tool_checker.py
 │   ├── version_checker.py
 │   ├── installer.py
@@ -55,48 +68,79 @@ esim-tool-manager/
 │   └── logger.py
 │
 ├── tests/
+│   ├── test_checker.py
+│   ├── test_version_checker.py
+│   ├── test_dependency_checker.py
+│   ├── test_dependency_installer.py
+│   ├── test_installer.py
+│   └── test_updater.py
+│
 ├── main.py
 ├── requirements.txt
 ├── README.md
 └── .gitignore
 ```
 
-## How to Run the Project
+The `logs/` directory is generated automatically when the application runs.
 
-### 1. Clone the repository
+## 6. Prerequisites
+
+Before running the project, make sure you have:
+
+- Ubuntu Linux or Ubuntu through WSL2.
+- Python 3.
+- pip.
+- Git.
+- Internet connectivity for package installation.
+
+Install the basic prerequisites using:
 
 ```bash
-git clone <https://github.com/Pritimahato12>
+sudo apt update
+sudo apt install -y python3 python3-venv python3-pip git
+```
+
+## 7. How to Install and Run
+
+### Step 1: Clone the Repository
+
+```bash
+git clone https://github.com/Pritimahato12/esim-tool-manager.git
+```
+
+### Step 2: Navigate to the Project Directory
+
+```bash
 cd esim-tool-manager
 ```
 
-### 2. Create a virtual environment
+### Step 3: Create a Virtual Environment
 
 ```bash
 python3 -m venv venv
 ```
 
-### 3. Activate the environment
+### Step 4: Activate the Virtual Environment
 
 ```bash
 source venv/bin/activate
 ```
 
-### 4. Install dependencies
+### Step 5: Install Python Dependencies
 
 ```bash
-pip install -r requirements.txt
+python -m pip install -r requirements.txt
 ```
 
-### 5. Run the application
+### Step 6: Run the Application
 
 ```bash
 python main.py
 ```
 
-## Application Menu
+## 8. Application Menu
 
-The application has these options:
+The application provides the following options:
 
 1. Check Installed Tools
 2. Check Tool Versions
@@ -106,38 +150,63 @@ The application has these options:
 6. Install Missing Python Dependencies
 7. Exit
 
-## Run Tests
+Select an option from the menu to perform the corresponding operation.
 
-To run all the tests, use:
+System tool installation and updating may require administrator privileges through sudo.
+
+## 9. Running Automated Tests
+
+The project uses Pytest for automated testing.
+
+Run all tests using:
 
 ```bash
 python -m pytest -v
 ```
 
-Currently, all 17 automated tests are passing.
+The latest recorded test execution completed successfully with 17 passing tests.
 
-## Logging
+## 10. Logging
 
-The application saves logs in:
+The application uses Python's logging module with a rotating file handler.
 
-`logs/tool_manager.log`
+Log files are stored in:
 
-These logs help track application activities and errors.
+```text
+logs/tool_manager.log
+```
 
-## Platform
+The logs help track application activities, errors, and important events.
 
-This project was developed and tested on Ubuntu using WSL2.
+The logs directory is generated automatically and excluded from Git.
 
-Tool installation and updating currently work on Linux systems using APT.
+## 11. Configuration Management
 
-## Future Improvements
+The application uses:
 
-- Add support for more tools.
-- Support other Linux package managers.
-- Improve error handling.
-- Add more automated tests.
+```text
+config/tools.json
+```
+
+This configuration file stores system tool information, including executable commands, version commands, and package names.
+
+It also contains the Python dependencies managed by the application.
+
+## 12. Platform Support and Limitations
+
+- Developed and tested on Ubuntu using WSL2.
+- System tool installation and updating currently support Linux distributions using APT.
+- Administrator permissions may be required for system package operations.
+- The configured tool list can be modified through the JSON configuration file.
+
+## 13. Future Improvements
+
+- Add support for additional Linux package managers.
+- Support more development tools.
+- Improve compatibility across Linux distributions.
+- Add additional automated tests.
 - Develop a graphical user interface.
 
-## Author
+## 14. Author
 
-Developed as a Python project to practise automation, dependency management, and software testing.
+Developed as a Python project to practise automation, dependency management, modular programming, and software testing.
