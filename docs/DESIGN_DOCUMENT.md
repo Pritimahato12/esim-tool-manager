@@ -30,6 +30,34 @@ The application helps users identify installed tools, check their versions, inst
 
 The application follows a modular architecture. Each module is responsible for a specific task.
 
+The following diagram illustrates the architecture
+of the eSim Automated Tool Manager.
+
+```mermaid
+flowchart TD
+    A[User] --> B[main.py - Main Application]
+
+    B --> C[Tool Checker]
+    B --> D[Version Checker]
+    B --> E[Installer]
+    B --> F[Updater]
+    B --> G[Dependency Checker]
+    B --> H[Dependency Installer]
+
+    C --> I[tools.json]
+    D --> I
+    E --> I
+    F --> I
+    G --> I
+    H --> I
+
+    B --> J[Logger]
+    C --> J
+    D --> J
+    E --> J
+    F --> J
+```
+
 ### Main Application
 
 `main.py` provides the command-line menu and connects all modules.
