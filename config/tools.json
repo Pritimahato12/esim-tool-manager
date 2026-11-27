@@ -1,0 +1,42 @@
+{
+    "tools": [
+        {
+            "name": "Python",
+            "command": "python3",
+            "version_command": "python3 --version",
+            "package": "python3"
+        },
+        {
+            "name": "Git",
+            "command": "git",
+            "version_command": "git --version",
+            "package": "git"
+        },
+        {
+            "name": "Ngspice",
+            "command": "ngspice",
+            "version_command": "ngspice --version",
+            "package": "ngspice"
+        },
+        {
+            "name": "KiCad",
+            "command": "kicad-cli",
+            "version_command": "kicad-cli version",
+            "package": "kicad"
+        }
+    ],
+    "python_dependencies": [
+        {
+            "name": "NumPy",
+            "module": "numpy"
+        },
+        {
+            "name": "Requests",
+            "module": "requests"
+        },
+        {
+            "name": "Pytest",
+            "module": "pytest"
+        }
+    ]
+}
